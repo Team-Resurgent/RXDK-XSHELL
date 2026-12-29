@@ -1,0 +1,5 @@
+# Build output: rxdk build, and tools/relink_rxdk.sh.
+out/
+analysis/
+
+__pycache__/

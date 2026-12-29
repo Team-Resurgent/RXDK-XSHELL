@@ -1,0 +1,6 @@
+{
+  "layers": [
+    {"image": "spark.png", "count": 30, "move": [0, -34], "sway": 7, "fade": true, "scale": [0.4, 1.0]},
+    {"image": "spark.png", "count": 16, "move": [0, -60], "sway": 4, "fade": true, "scale": [0.3, 0.6]}
+  ]
+}

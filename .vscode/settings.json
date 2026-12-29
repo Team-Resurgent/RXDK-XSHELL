@@ -1,0 +1,26 @@
+{
+    "rxdk.defaultConsole": "",
+    "files.associations": {
+        "*.xbe": "binary"
+    },
+    "rxdk.activeConfiguration": "Release",
+    "C_Cpp.default.includePath": [
+        "C:/ProgramData/RXDK/sdk/include",
+        "C:/ProgramData/RXDK/sdk/intellisense",
+        "${workspaceFolder}/**"
+    ],
+    "C_Cpp.default.defines": [
+        "_XBOX",
+        "_WIN32",
+        "_WINNT",
+        "_X86_"
+    ],
+    "C_Cpp.default.forcedInclude": [
+        "C:/ProgramData/RXDK/sdk/intellisense/rxdk_intellisense.h",
+        "C:/ProgramData/RXDK/sdk/include/picolibc.h"
+    ],
+    "C_Cpp.default.intelliSenseMode": "windows-msvc-x86",
+    "C_Cpp.default.compilerPath": "",
+    "C_Cpp.default.cStandard": "c23",
+    "C_Cpp.default.cppStandard": "c++23"
+}

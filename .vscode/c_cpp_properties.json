@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "Xbox (Release)",
+            "includePath": [
+                "C:/ProgramData/RXDK/sdk/include",
+                "C:/ProgramData/RXDK/sdk/intellisense",
+                "${workspaceFolder}/**"
+            ],
+            "defines": [
+                "_XBOX",
+                "_WIN32",
+                "_WINNT",
+                "_X86_"
+            ],
+            "forcedInclude": [
+                "C:/ProgramData/RXDK/sdk/intellisense/rxdk_intellisense.h",
+                "C:/ProgramData/RXDK/sdk/include/picolibc.h"
+            ],
+            "windowsSdkVersion": "",
+            "compilerPath": "",
+            "cStandard": "c23",
+            "cppStandard": "c++23",
+            "intelliSenseMode": "windows-msvc-x86"
+        }
+    ],
+    "version": 4
+}

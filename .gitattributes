@@ -1,0 +1,3 @@
+# Keep every file's bytes as they are: XShell reads some of them, and the shell
+# scripts need LF line endings.
+* -text

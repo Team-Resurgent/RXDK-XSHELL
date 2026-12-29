@@ -1,0 +1,5 @@
+{
+  "layers": [
+    {"image": "bubble.png", "count": 18, "move": [0, -24], "sway": 4, "fade": true, "scale": [0.4, 1.0]}
+  ]
+}

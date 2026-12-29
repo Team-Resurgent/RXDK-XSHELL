@@ -1,0 +1,69 @@
+// The descriptions src/ makes its controls from. Each is defined in
+// descriptions.cpp and passed as a pointer, so each is an array of one.
+#pragma once
+
+#include "menu.h"
+
+extern "C" ControlDescription g_backgroundDescription[1];  // 001a7c6c
+extern "C" ControlDescription g_otherBackgroundDescription[1];  // 001a7ca4
+extern "C" ControlDescription g_overlayDescription[1];  // 001a7cdc
+extern "C" ControlDescription g_otherOverlayDescription[1];  // 001a7d14
+extern "C" ControlDescription g_hintPanelA[1];  // 001a7d4c
+extern "C" ControlDescription g_hintPanelB[1];  // 001a7d84
+extern "C" ControlDescription g_hintPanelC[1];  // 001a7dbc
+extern "C" ControlDescription g_hintPanelD[1];  // 001a7df4
+extern "C" ControlDescription g_hintPanelE[1];  // 001a7e2c
+extern "C" ControlDescription g_hintPanelF[1];  // 001a7e64
+extern "C" ControlDescription g_launchDescription[1];  // 001a7e9c
+extern "C" ControlDescription g_launchLetterboxDescription[1];  // 001a7ed4
+extern "C" ControlDescription g_headingDescription[1];  // 001a7f0c
+extern "C" ControlDescription g_titleDescription[1];  // 001a7f44
+extern "C" ControlDescription g_freeSpaceDescription[1];  // 001a7f7c
+extern "C" ControlDescription g_versionDescription[1];  // 001a7fb4
+extern "C" ControlDescription g_helpDescription[1];  // 001a7fec
+extern "C" ControlDescription g_addressDescription[1];  // 001a8024
+extern "C" ControlDescription g_hintLineA[1];  // 001a805c
+extern "C" ControlDescription g_hintLineB[1];  // 001a8094
+extern "C" ControlDescription g_hintLineC[1];  // 001a80cc
+extern "C" ControlDescription g_hintLineD[1];  // 001a8104
+extern "C" ControlDescription g_titleEntryDescription[1];  // 001a81ec
+extern "C" ControlDescription g_otherEntryDescription[1];  // 001a8294
+extern "C" ControlDescription g_dashboardEntryDescription[1];  // 001a8344
+extern "C" ControlDescription g_programListDescription[1];  // 001a8554
+extern "C" ControlDescription g_keyboardDescription[1];  // 001aae60
+extern "C" ControlDescription g_messageDescription[1];  // 001ab0cc
+extern "C" ControlDescription g_confirmDescription[1];  // 001ab168
+extern "C" ControlDescription g_accountActions[1];  // 001ab4f4
+extern "C" ControlDescription g_statusDescription[1];  // 001abc04
+extern "C" ControlDescription g_statusChoices[1];  // 001abe40
+extern "C" ControlDescription g_holdChoices[1];  // 001ac07c
+extern "C" ControlDescription g_billingChoices[1];  // 001ac54c
+extern "C" ControlDescription g_emptyDescription[1];  // 001acdcc
+extern "C" ControlDescription g_actionsDescription[1];  // 001ad1f8
+extern "C" ControlDescription g_shutdownMessage[1];  // 001ae56c
+extern "C" ControlDescription g_partitionEntryDescription[1];  // 001ae5e0
+extern "C" ControlDescription g_driveListDescription[1];  // 001ae694
+extern "C" ControlDescription g_savedTitleEntryDescription[1];  // 001ae708
+extern "C" ControlDescription g_titleListDescription[1];  // 001ae7bc
+extern "C" ControlDescription g_progressDescription[1];  // 001ae8a8
+extern "C" ControlDescription g_passcodeControlDescription[1];  // 001aed10
+extern "C" ControlDescription g_dateControlDescription[1];  // 001af708
+extern "C" ControlDescription g_yearFirstControlDescription[1];  // 001af754
+extern "C" ControlDescription g_entryDescription[1];  // 001af78c
+extern "C" ControlDescription TimeZoneValue_description[1];  // 001b3314
+extern "C" ControlDescription UseDaylightSavings_description[1];  // 001b3594
+extern "C" ControlDescription AutoLogonValue_description[1];  // 001b3814
+extern "C" ControlDescription LanguageValue_description[1];  // 001b40d4
+extern "C" ControlDescription LauncherLanguageValue_description[1];  // 001b4354
+extern "C" ControlDescription LauncherViewValue_description[1];  // 001b45d4
+extern "C" ControlDescription GameRegionValue_description[1];  // 001b491c
+extern "C" ControlDescription AvRegionValue_description[1];  // 001b4c64
+extern "C" ControlDescription ScreenFormatValue_description[1];  // 001b4fac
+extern "C" ControlDescription Enable480PValue_description[1];  // 001b522c
+extern "C" ControlDescription Enable720PValue_description[1];  // 001b54ac
+extern "C" ControlDescription Enable1080IValue_description[1];  // 001b572c
+extern "C" ControlDescription EnablePAL60Value_description[1];  // 001b59ac
+extern "C" ControlDescription SpeakersValue_description[1];  // 001b5cf4
+extern "C" ControlDescription EnableDolbyDigitalValue_description[1];  // 001b5f74
+extern "C" ControlDescription EnableDTSValue_description[1];  // 001b61f4
+extern "C" ControlDescription g_toolsDescription[1];  // 001b6348

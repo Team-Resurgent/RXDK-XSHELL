@@ -1,0 +1,6 @@
+{
+  "layers": [
+    {"lines": 9, "speed": 2.5, "grow": 1.22, "area": [0, 318, 640, 162], "colors": ["#BE1EDC", "#28BEF5"]},
+    {"image": "star.png", "count": 12, "twinkle": 1.6, "area": [0, 2, 640, 40], "scale": [0.6, 1.0]}
+  ]
+}

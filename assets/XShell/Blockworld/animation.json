@@ -1,0 +1,6 @@
+{
+  "layers": [
+    {"image": "cloud.png", "count": 3, "move": [7, 0], "area": [0, 2, 640, 40], "scale": [0.75, 0.75]},
+    {"image": "cloud.png", "count": 2, "move": [13, 0], "area": [0, 8, 640, 36]}
+  ]
+}

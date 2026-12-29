@@ -1,0 +1,103 @@
+{
+  "heading": "#7FF0E0",
+  "subtitle": "#8FC6D8",
+  "freeSpace": "#01283A",
+  "status": "#7FF0E0",
+  "buttonHint": "#EAFBFF",
+  "help": {
+    "text": "#EAFBFF",
+    "error": "#FF6060"
+  },
+  "programList": {
+    "name": "#EAFBFF",
+    "size": "#8FC6D8"
+  },
+  "menu": {
+    "item": "#EAFBFF",
+    "value": "#EAFBFF",
+    "valueWarning": "#FF8080",
+    "valueLocked": "#8FC6D8"
+  },
+  "dialog": {
+    "text": "#EAFBFF",
+    "choice": "#EAFBFF",
+    "button": "#EAFBFF"
+  },
+  "keyboard": {
+    "label": "#EAFBFF",
+    "key": "#EAFBFF",
+    "button": "#EAFBFF",
+    "input": "#EAFBFF",
+    "inputFull": "#FF2020",
+    "outline": "#1C7A90",
+    "highlightStart": "#1590A8",
+    "highlightEnd": "#00305030"
+  },
+  "outline": "#1C7A90",
+  "highlight": {
+    "start": "#1590A8",
+    "end": "#00305030"
+  },
+  "passcode": {
+    "button": "#808080",
+    "x": "#20209F",
+    "y": "#F0F02F"
+  },
+  "safeArea": {
+    "hdtv": "#FFFF00",
+    "standard": "#FFFFFF"
+  },
+  "layout": {
+    "heading": {
+      "x": 63,
+      "y": 64
+    },
+    "subtitle": {
+      "x": 63,
+      "y": 95
+    },
+    "freeSpace": {
+      "x": 415,
+      "y": 96
+    },
+    "help": {
+      "x": 80,
+      "y": 382
+    },
+    "address": {
+      "x": 169,
+      "y": 425
+    },
+    "version": {
+      "x": 400,
+      "y": 425
+    },
+    "buttons": {
+      "x": 0,
+      "y": 0
+    },
+    "content": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "size": {
+    "heading": 0,
+    "subtitle": 0,
+    "freeSpace": 0,
+    "help": 0,
+    "status": 0,
+    "buttonHint": 0,
+    "programName": 0,
+    "programSize": 0,
+    "menu": 0,
+    "dialog": 0,
+    "choice": 0,
+    "dialogButton": 0,
+    "key": 0,
+    "keyButton": 0
+  },
+  "animation": {
+    "frameTime": 100
+  }
+}
