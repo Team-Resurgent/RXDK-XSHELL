@@ -28,7 +28,7 @@ const DWORD kMusicId = 0xf4;  // no setting of the console's has it
 const DWORD kLevels = 4;
 const wchar_t* const kNames[kLevels] = {L"Off", L"Low", L"Medium", L"High"};
 const long kVolumes[kLevels] = {0, -2400, -1200, 0};
-const DWORD kStockLevel = 2;
+const DWORD kStockLevel = 3;  // High
 
 // The sound buffer is a ring that plays round and round; a thread keeps it
 // filled just ahead of where it is playing. Under a second at 44100 Hz stereo.

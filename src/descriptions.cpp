@@ -6902,7 +6902,7 @@ ControlDescription quickRebootEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
 ControlDescription shutDownEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
     &powerPartList, Size(sizeof(powerPartList)), &shutDownItem, sizeof(shutDownItem)};
 
-const void* powerItems[] = {&rebootEntry, &quickRebootEntry, &shutDownEntry};
+const void* powerItems[] = {&quickRebootEntry, &rebootEntry, &shutDownEntry};
 
 ListData powerListData = {{3, powerItems}, &d1a84c4};
 

@@ -37,8 +37,8 @@ Things the console's own XDK Launcher doesn't have:
 - **Clock sync.** The clock is set from an internet time server when XShell
   starts. **System Settings > Synchronise Clock** shows how that went and tries
   again. The clock shows local time, so set the time zone to yours.
-- **Power.** **Settings and Tools > Power** has **Reboot**, **Quick Reboot**
-  (the kernel and dashboard only, with no boot animation) and **Shut Down**. Each
+- **Power.** **Settings and Tools > Power** has **Quick Reboot**
+  (the kernel and dashboard only, with no boot animation), **Reboot** and **Shut Down**. Each
   acts as soon as it is picked.
 
 With no cable in at start-up, both start once it is plugged in. On a console
@@ -248,7 +248,7 @@ console's memory.
 A theme with `sounds\music.ogg` plays it over and over. It is OGG Vorbis, mono or
 stereo, up to 48000 Hz, and is decoded from the disk as it plays, so it can be
 any length. **System Settings > Theme Music** sets it to Off, Low, Medium or
-High. `Default` has none. To replace a track over FTP, pick another theme first:
+High (High until you change it). `Default` has none. To replace a track over FTP, pick another theme first:
 XShell holds the one it is playing open.
 
 ### Programs without an icon

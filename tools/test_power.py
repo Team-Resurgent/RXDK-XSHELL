@@ -1,4 +1,4 @@
-"""Check the Power screen: Reboot, Quick Reboot and Shut Down, in xemu.
+"""Check the Power screen: Quick Reboot, Reboot and Shut Down, in xemu.
 
 Usage: python tools/test_power.py <work dir>      after sh tools/relink_rxdk.sh
 
@@ -22,8 +22,8 @@ FAILED = []
 HAL_RETURN, HAL_SHUTDOWN = 49, 360  # kernel ordinals
 # entry: (times down on the Power screen, kernel call, its argument)
 ENTRIES = {
-    "Reboot": (0, HAL_RETURN, 1),
-    "Quick Reboot": (1, HAL_RETURN, 2),
+    "Quick Reboot": (0, HAL_RETURN, 2),
+    "Reboot": (1, HAL_RETURN, 1),
     "Shut Down": (4, HAL_SHUTDOWN, None),  # the list stops at the last
 }
 
