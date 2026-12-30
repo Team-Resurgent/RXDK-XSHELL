@@ -22,7 +22,8 @@ static const wchar_t* SavedLanguage() { return reinterpret_cast<const wchar_t*>(
 // Restarting the console: the program list stops looking for titles first.
 extern "C" char g_programList[];
 
-[[noreturn]] static void Restart(int routine)
+extern "C" void PrepareToLeave();
+extern "C" void PrepareToLeave()
 {
     reinterpret_cast<CLaunchMenu*>(g_programList)->StopScanning();
     // What the original does here through the processor block: tell whatever
@@ -32,6 +33,11 @@ extern "C" char g_programList[];
     void** hook = *reinterpret_cast<void***>(block + 0x250);
     if (hook)
         reinterpret_cast<void(__stdcall*)(int, int)>(hook[5])(2, 0);
+}
+
+[[noreturn]] static void Restart(int routine)
+{
+    PrepareToLeave();
     HalReturnToFirmware(static_cast<FIRMWARE_REENTRY>(routine));
 }
 

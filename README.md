@@ -37,6 +37,9 @@ Things the console's own XDK Launcher doesn't have:
 - **Clock sync.** The clock is set from an internet time server when XShell
   starts. **System Settings > Synchronise Clock** shows how that went and tries
   again. The clock shows local time, so set the time zone to yours.
+- **Power.** **Settings and Tools > Power** has **Reboot**, **Quick Reboot**
+  (the kernel and dashboard only, with no boot animation) and **Shut Down**. Each
+  acts as soon as it is picked.
 
 With no cable in at start-up, both start once it is plugged in. On a console
 running the debug monitor this needs an SDK newer than v1.3.26; until then,

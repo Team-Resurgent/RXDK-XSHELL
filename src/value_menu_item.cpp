@@ -351,9 +351,13 @@ bool CToggleValueMenuItem::HandleButtonBody(int button)
     return true;
 }
 
+extern "C" bool IsPowerSetting(const void* setting);
+
 int CToggleValueMenuItem::GetButtonHintBody(int kind)
 {
-    return (kind == 0 || kind == 10) && !(m_state & kSettingLocked) ? 0x45 : 0;
+    if ((kind != 0 && kind != 10) || (m_state & kSettingLocked))
+        return 0;
+    return IsPowerSetting(m_setting) ? 0x44 : 0x45;  // "Select", else "Toggle"
 }
 
 void CToggleValueMenuItem::HighlightedBody() { m_setting->ShowHelp(); }

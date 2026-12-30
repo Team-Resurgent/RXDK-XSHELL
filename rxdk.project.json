@@ -68,6 +68,7 @@
     "src/network.cpp",
     "src/clock_sync.cpp",
     "src/clock_setting.cpp",
+    "src/power.cpp",
     "src/ftp_server.cpp",
     "src/ftp_drives.cpp",
     "src/ftp_account.cpp"

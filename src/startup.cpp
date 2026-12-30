@@ -66,6 +66,7 @@ extern "C" HRESULT __stdcall RegisterEnumEditControl();
 extern "C" void RegisterStrings();
 extern "C" void RegisterSettings();
 extern "C" void RegisterSyncClockSetting();
+extern "C" void RegisterPowerSettings();
 extern "C" void RegisterFtpSettings();
 extern "C" void RegisterThemeSetting();
 extern "C" void RegisterMusicSetting();
@@ -571,6 +572,7 @@ extern "C" void RegisterAll()
     RegisterThemeSetting();
     RegisterMusicSetting();
     RegisterProgramsSetting();
+    RegisterPowerSettings();
     HRESULT(*const first[])() = { RegisterTextures, RegisterSubMenuEntry, RegisterQosTestControl,
                                   RegisterValueEntry, RegisterToggleEntry };
     for (auto step : first) {

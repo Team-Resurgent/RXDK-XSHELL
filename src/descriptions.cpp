@@ -6876,9 +6876,56 @@ SubMenuData subMenu1b6688 = {0xb, Number(0), 0x74, 0x36b6};
 ControlDescription d1b66a4 = {{0, 2, 0x66, 0, 0, 429, 27, 0},
     &controlList1b669c, Size(sizeof(controlList1b669c)), &subMenu1b6688, sizeof(subMenu1b6688)};
 
-const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4};
+// "Power": XShell's own addition (power.cpp). Its three entries, then the
+// screen that lists them and the entry that opens it.
+ValueItemData rebootItem = {0xf6, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0xf6)};
+ValueItemData quickRebootItem = {0xf7, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0xf7)};
+ValueItemData shutDownItem = {0xf8, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0xf8)};
 
-ListData listData1b8200 = {{7, items1b81e4_7}, &d1a84c4};
+// Names that start where the other screens' entries do; there is no value.
+ControlDescription powerName = {{1, 0x64, 0, 3, 2, 400, 25, 0},
+    &ftpNameText, Size(sizeof(ftpNameText)), nullptr, 0};
+
+ControlDescription powerValue = {{1, 0x65, 0, 405, 2, 20, 25, 0},
+    &ftpValueText, Size(sizeof(ftpValueText)), nullptr, 0};
+
+const void* powerParts[] = {&powerName, &powerValue};
+
+ControlList powerPartList = {2, powerParts};
+
+ControlDescription rebootEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &powerPartList, Size(sizeof(powerPartList)), &rebootItem, sizeof(rebootItem)};
+
+ControlDescription quickRebootEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &powerPartList, Size(sizeof(powerPartList)), &quickRebootItem, sizeof(quickRebootItem)};
+
+ControlDescription shutDownEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &powerPartList, Size(sizeof(powerPartList)), &shutDownItem, sizeof(shutDownItem)};
+
+const void* powerItems[] = {&rebootEntry, &quickRebootEntry, &shutDownEntry};
+
+ListData powerListData = {{3, powerItems}, &d1a84c4};
+
+ControlDescription powerList = {{2, 0, 0, 75, 139, 429, 225, 0},
+    &powerListData, Size(sizeof(powerListData)), nullptr, 0};
+
+TextData powerText = {0x77, &font1a7928};
+
+ControlDescription powerCaption = {{1, 1, 0, 3, 2, 426, 25, 0},
+    &powerText, Size(sizeof(powerText)), nullptr, 0};
+
+const void* powerCaptions[] = {&powerCaption};
+
+ControlList powerCaptionList = {1, powerCaptions};
+
+SubMenuData powerSubMenu = {0, &powerList, 0x77, 0x36b7};
+
+ControlDescription powerEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
+    &powerCaptionList, Size(sizeof(powerCaptionList)), &powerSubMenu, sizeof(powerSubMenu)};
+
+const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4, &powerEntry};
+
+ListData listData1b8200 = {{8, items1b81e4_7}, &d1a84c4};
 
 ControlDescription d1b820c = {{2, 0, 0, 75, 139, 429, 225, 0},
     &listData1b8200, Size(sizeof(listData1b8200)), nullptr, 0};

@@ -1361,6 +1361,23 @@ extern "C" const Locator SyncClockValue_toggleTableDataType = {0, 36, 0, &CSyncC
 
 extern "C" const Locator SyncClockValue_tableDataType = {0, 0, 0, &CSyncClockValue_type, &hierarchySyncClock};
 
+// Not the console's: the Power entries (power.cpp).
+extern "C" TypeDescriptor<18> CPowerValue_type = {nullptr, nullptr, ".?AVCPowerValue@@"};
+
+namespace {
+
+const BaseClass basePower = {&CPowerValue_type, 2, 0, -1, 0, 0};
+
+const BaseClass* const basesPower[] = {&basePower, &base083148, &base083b80};
+
+const Hierarchy hierarchyPower = {0, 1, 3, basesPower};
+
+}  // namespace
+
+extern "C" const Locator PowerValue_toggleTableDataType = {0, 36, 0, &CPowerValue_type, &hierarchyPower};
+
+extern "C" const Locator PowerValue_tableDataType = {0, 0, 0, &CPowerValue_type, &hierarchyPower};
+
 // Not the console's: the FTP user and password (ftp_account.cpp).
 extern "C" TypeDescriptor<23> CFtpAccountValue_type = {nullptr, nullptr, ".?AVCFtpAccountValue@@"};
 
