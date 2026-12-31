@@ -8,6 +8,7 @@
 #include "dialogs.h"
 #include "grid.h"
 #include "list.h"
+#include "plugins.h"
 #include "theme_colours.h"
 
 // A description gives the size of its block where a pointer would go.
@@ -6931,10 +6932,10 @@ ControlDescription powerEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
 
 // "System Info": XShell's own addition (system_info.cpp). A name and a reading
 // on each line.
-ControlDescription infoName = {{1, 0x64, 0, 3, 2, 140, 25, 0},
+ControlDescription infoName = {{1, 0x64, 0, 3, 2, 152, 25, 0},
     &ftpNameText, Size(sizeof(ftpNameText)), nullptr, 0};
 
-ControlDescription infoValue = {{1, 0x65, 0, 143, 2, 284, 25, 0},
+ControlDescription infoValue = {{1, 0x65, 0, 160, 2, 267, 25, 0},
     &ftpValueText, Size(sizeof(ftpValueText)), nullptr, 0};
 
 const void* infoParts[] = {&infoName, &infoValue};
@@ -6943,47 +6944,54 @@ ControlList infoPartList = {2, infoParts};
 
 ValueItemData temperatureItem = {0x100, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x100)};
 
-ControlDescription temperatureEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription temperatureEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &temperatureItem, sizeof(temperatureItem)};
 
 ValueItemData fanItem = {0x101, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x101)};
 
-ControlDescription fanEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription fanEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &fanItem, sizeof(fanItem)};
 
 ValueItemData revisionItem = {0x102, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x102)};
 
-ControlDescription revisionEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription revisionEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &revisionItem, sizeof(revisionItem)};
 
 ValueItemData kernelItem = {0x103, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x103)};
 
-ControlDescription kernelEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription kernelEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &kernelItem, sizeof(kernelItem)};
 
 ValueItemData memoryItem = {0x104, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x104)};
 
-ControlDescription memoryEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription memoryEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &memoryItem, sizeof(memoryItem)};
 
 ValueItemData hardDiskItem = {0x105, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x105)};
 
-ControlDescription hardDiskEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription hardDiskEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &hardDiskItem, sizeof(hardDiskItem)};
 
 ValueItemData gameAddressItem = {0x106, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x106)};
 
-ControlDescription gameAddressEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription gameAddressEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &gameAddressItem, sizeof(gameAddressItem)};
 
 ValueItemData debugAddressItem = {0x107, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x107)};
 
-ControlDescription debugAddressEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+ControlDescription debugAddressEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
     &infoPartList, Size(sizeof(infoPartList)), &debugAddressItem, sizeof(debugAddressItem)};
 
-const void* infoItems[] = {&temperatureEntry, &fanEntry, &revisionEntry, &kernelEntry, &memoryEntry, &hardDiskEntry, &gameAddressEntry, &debugAddressEntry};
+// The list is in the order of the numbers, so this is the last entry whichever
+// row it shows.
+ValueItemData lastInfoItem = {0x108, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x108)};
 
-ListData infoListData = {{8, infoItems}, &d1a84c4};
+ControlDescription lastInfoEntry = {{0, 2, 0x68, 0, 0, 450, 25, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &lastInfoItem, sizeof(lastInfoItem)};
+
+const void* infoItems[] = {&temperatureEntry, &fanEntry, &revisionEntry, &kernelEntry, &memoryEntry, &hardDiskEntry, &gameAddressEntry, &debugAddressEntry, &lastInfoEntry};
+
+ListData infoListData = {{9, infoItems}, &d1a84c4};
 
 ControlDescription infoList = {{2, 0, 0, 75, 139, 429, 225, 0},
     &infoListData, Size(sizeof(infoListData)), nullptr, 0};
@@ -7002,9 +7010,68 @@ SubMenuData infoSubMenu = {0, &infoList, 0x78, 0x36b8};
 ControlDescription infoEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
     &infoCaptionList, Size(sizeof(infoCaptionList)), &infoSubMenu, sizeof(infoSubMenu)};
 
-const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4, &infoEntry, &powerEntry};
+// "DXT Plugins": XShell's own addition (plugins.cpp). A file name and On or Off
+// on each line; SetPluginRows says how many lines there are.
+ControlDescription pluginName = {{1, 0x64, 0, 3, 2, 264, 25, 0},
+    &ftpNameText, Size(sizeof(ftpNameText)), nullptr, 0};
 
-ListData listData1b8200 = {{9, items1b81e4_7}, &d1a84c4};
+ControlDescription pluginValue = {{1, 0x65, 0, 272, 2, 175, 25, 0},
+    &ftpValueText, Size(sizeof(ftpValueText)), nullptr, 0};
+
+const void* pluginParts[] = {&pluginName, &pluginValue};
+
+ControlList pluginPartList = {2, pluginParts};
+
+#define PLUGIN_ROW(n)                                                                     \
+    ValueItemData pluginItem##n = {kFirstPluginId + n, 0,                                  \
+        {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, \
+        Number(kFirstPluginId + n)};                                                       \
+    ControlDescription pluginEntry##n = {{0, 2, 0x68, 0, 0, 450, 27, 0},                   \
+        &pluginPartList, Size(sizeof(pluginPartList)), &pluginItem##n, sizeof(pluginItem##n)};
+
+PLUGIN_ROW(0)
+PLUGIN_ROW(1)
+PLUGIN_ROW(2)
+PLUGIN_ROW(3)
+PLUGIN_ROW(4)
+PLUGIN_ROW(5)
+PLUGIN_ROW(6)
+PLUGIN_ROW(7)
+PLUGIN_ROW(8)
+PLUGIN_ROW(9)
+PLUGIN_ROW(10)
+PLUGIN_ROW(11)
+PLUGIN_ROW(12)
+PLUGIN_ROW(13)
+PLUGIN_ROW(14)
+PLUGIN_ROW(15)
+
+static_assert(kMaxPlugins == 16);
+
+const void* pluginItems[] = {&pluginEntry0, &pluginEntry1, &pluginEntry2, &pluginEntry3, &pluginEntry4, &pluginEntry5, &pluginEntry6, &pluginEntry7, &pluginEntry8, &pluginEntry9, &pluginEntry10, &pluginEntry11, &pluginEntry12, &pluginEntry13, &pluginEntry14, &pluginEntry15};
+
+ListData pluginListData = {{1, pluginItems}, &d1a84c4};
+
+ControlDescription pluginList = {{2, 0, 0, 75, 139, 429, 225, 0},
+    &pluginListData, Size(sizeof(pluginListData)), nullptr, 0};
+
+TextData pluginText = {0x79, &font1a7928};
+
+ControlDescription pluginCaption = {{1, 1, 0, 3, 2, 426, 25, 0},
+    &pluginText, Size(sizeof(pluginText)), nullptr, 0};
+
+const void* pluginCaptions[] = {&pluginCaption};
+
+ControlList pluginCaptionList = {1, pluginCaptions};
+
+SubMenuData pluginSubMenu = {0, &pluginList, 0x79, 0x36b9};
+
+ControlDescription pluginsEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
+    &pluginCaptionList, Size(sizeof(pluginCaptionList)), &pluginSubMenu, sizeof(pluginSubMenu)};
+
+const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4, &infoEntry, &pluginsEntry, &powerEntry};
+
+ListData listData1b8200 = {{10, items1b81e4_7}, &d1a84c4};
 
 ControlDescription d1b820c = {{2, 0, 0, 75, 139, 429, 225, 0},
     &listData1b8200, Size(sizeof(listData1b8200)), nullptr, 0};
@@ -7012,6 +7079,8 @@ ControlDescription d1b820c = {{2, 0, 0, 75, 139, 429, 225, 0},
 SubMenuData subMenu1b86c4 = {0, &d1b820c, 0x64, 0};
 
 }  // namespace
+
+void SetPluginRows(unsigned long count) { pluginListData.children.count = count; }
 
 extern "C" ControlDescription g_toolsDescription[1] = {
     {{0, 2, 0x66, 0, 0, 429, 27, 0},

@@ -66,6 +66,9 @@ struct CPowerToggle {
 
 }  // namespace
 
+// For the DXT Plugins screen (value_menu_item.cpp).
+extern "C" void RebootNow() { Perform(kReboot); }
+
 // value_menu_item.cpp: A on one of these acts, so its hint is "Select".
 extern "C" bool IsPowerSetting(const void* setting);
 extern "C" bool IsPowerSetting(const void* setting)

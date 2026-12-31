@@ -70,6 +70,7 @@ extern "C" void RegisterSettings();
 extern "C" void RegisterSyncClockSetting();
 extern "C" void RegisterPowerSettings();
 extern "C" void RegisterSystemInfo();
+extern "C" void RegisterPluginSettings();
 extern "C" void RegisterScreensaverSetting();
 extern "C" void RegisterFtpSettings();
 extern "C" void RegisterThemeSetting();
@@ -578,6 +579,7 @@ extern "C" void RegisterAll()
     RegisterProgramsSetting();
     RegisterPowerSettings();
     RegisterSystemInfo();
+    RegisterPluginSettings();
     RegisterScreensaverSetting();
     HRESULT(*const first[])() = { RegisterTextures, RegisterSubMenuEntry, RegisterQosTestControl,
                                   RegisterValueEntry, RegisterToggleEntry };

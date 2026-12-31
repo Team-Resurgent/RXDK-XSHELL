@@ -20,7 +20,8 @@ from xemu_trace import GDB_PORT, Gdb, relocated, symbols
 ROOT = Path(__file__).resolve().parent.parent
 XBE = ROOT / "analysis" / "xshell_rxdk.xbe"
 FAILED = []
-ROWS = ["Temperature", "Fan", "Console", "Kernel", "Memory", "Hard Disk", "Game IP", "Debug IP"]
+ROWS = ["Temperature", "Fan", "Console", "Kernel", "Memory", "Debug Memory",
+        "Hard Disk", "Game IP", "Debug IP"]
 MINUTE = 60000
 
 

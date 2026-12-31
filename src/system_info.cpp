@@ -14,6 +14,9 @@
 #include "vtables.h"
 #include "theme_colours.h"
 
+// The debug kernel's, which the headers leave out.
+extern "C" __declspec(dllimport) ULONG __stdcall MmDbgQueryAvailablePages(void);
+
 extern "C" const char InfoValue_tableDataType[];
 extern "C" const char InfoValue_toggleTableDataType[];
 
@@ -25,6 +28,7 @@ enum Row {
     kRevision,
     kKernel,
     kMemory,
+    kDebugMemory,
     kHardDisk,
     kGameAddress,
     kDebugAddress,
@@ -35,7 +39,8 @@ const DWORD kFirstInfoId = 0x100;  // no setting of the console's has these
 const size_t kTextSize = 48;
 
 const wchar_t* const kNames[kRows] = {L"Temperature", L"Fan",       L"Console",
-                                      L"Kernel",      L"Memory",    L"Hard Disk",
+                                      L"Kernel",      L"Memory",    L"Debug Memory",
+                                      L"Hard Disk",
                                       L"Game IP",     L"Debug IP"};
 
 // The system management controller, on the SMBus, and its registers.
@@ -131,6 +136,13 @@ void Read(int row)
         GlobalMemoryStatus(&memory);
         _snwprintf(text, kTextSize - 1, L"%lu MB",
                    static_cast<DWORD>((memory.dwTotalPhys + 0xFFFFF) >> 20));
+        break;
+    }
+    case kDebugMemory: {
+        // Free memory the monitor and its plug-ins allocate from.
+        const ULONGLONG tenths = static_cast<ULONGLONG>(MmDbgQueryAvailablePages()) * 40 >> 10;
+        _snwprintf(text, kTextSize - 1, L"%u.%u MB free", static_cast<unsigned>(tenths / 10),
+                   static_cast<unsigned>(tenths % 10));
         break;
     }
     case kHardDisk: {

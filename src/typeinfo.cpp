@@ -1442,6 +1442,23 @@ extern "C" const Locator InfoValue_toggleTableDataType = {0, 36, 0, &CInfoValue_
 
 extern "C" const Locator InfoValue_tableDataType = {0, 0, 0, &CInfoValue_type, &hierarchyInfo};
 
+// Not the console's: the DXT Plugins rows (plugins.cpp).
+extern "C" TypeDescriptor<19> CPluginValue_type = {nullptr, nullptr, ".?AVCPluginValue@@"};
+
+namespace {
+
+const BaseClass basePlugin = {&CPluginValue_type, 2, 0, -1, 0, 0};
+
+const BaseClass* const basesPlugin[] = {&basePlugin, &base083148, &base083b80};
+
+const Hierarchy hierarchyPlugin = {0, 1, 3, basesPlugin};
+
+}  // namespace
+
+extern "C" const Locator PluginValue_toggleTableDataType = {0, 36, 0, &CPluginValue_type, &hierarchyPlugin};
+
+extern "C" const Locator PluginValue_tableDataType = {0, 0, 0, &CPluginValue_type, &hierarchyPlugin};
+
 // Not the console's: the "Screensaver" setting (screensaver.cpp).
 extern "C" TypeDescriptor<24> CScreensaverValue_type = {nullptr, nullptr, ".?AVCScreensaverValue@@"};
 

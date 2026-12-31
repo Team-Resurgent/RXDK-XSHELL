@@ -118,6 +118,7 @@ bool CStdMenuScreen::HandleButtonBody(int button)
     bool moved;
     switch (button) {
     case 0:    // A
+    case 3:    // Y, which only the DXT Plugins rows take
     case 10: { // Start
         void* current = ListCurrent(m_menu);
         if (!current)

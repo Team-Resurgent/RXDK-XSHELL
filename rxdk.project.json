@@ -69,6 +69,7 @@
     "src/clock_sync.cpp",
     "src/clock_setting.cpp",
     "src/power.cpp",
+    "src/plugins.cpp",
     "src/system_info.cpp",
     "src/screensaver.cpp",
     "src/ftp_server.cpp",

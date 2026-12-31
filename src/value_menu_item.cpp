@@ -8,6 +8,7 @@
 #include "typeinfo.h"
 #include "creators.h"
 #include "theme_colours.h"
+#include "plugins.h"
 
 // The description's data for either entry.
 struct ValueItemData {
@@ -51,6 +52,7 @@ static void ShowValue(CValueItem* setting, wchar_t* text, DWORD& state, CTextCon
 
 // system_info.cpp: a line that only shows a reading.
 extern "C" bool IsInfoSetting(const void* setting);
+extern "C" void RebootNow();  // power.cpp
 
 class CValueMenuItem : public CMenuItem {
 public:
@@ -338,6 +340,11 @@ void CToggleValueMenuItem::SetScreenBody(CMenuScreen*) {}
 
 bool CToggleValueMenuItem::HandleButtonBody(int button)
 {
+    if (button == 3 && IsPluginSetting(m_setting) && PluginsChanged()) {  // Y
+        PlaySelectSound(g_sounds);
+        RebootNow();
+        return true;
+    }
     if ((button != 0 && button != 10) || IsInfoSetting(m_setting))
         return false;
     if (m_state & kSettingLocked) {
@@ -358,6 +365,8 @@ extern "C" bool IsPowerSetting(const void* setting);
 
 int CToggleValueMenuItem::GetButtonHintBody(int kind)
 {
+    if (kind == 3 && IsPluginSetting(m_setting) && PluginsChanged())
+        return 0x7A;  // "Reboot"
     if ((kind != 0 && kind != 10) || (m_state & kSettingLocked) || IsInfoSetting(m_setting))
         return 0;
     return IsPowerSetting(m_setting) ? 0x44 : 0x45;  // "Select", else "Toggle"

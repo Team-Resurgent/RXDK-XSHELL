@@ -42,8 +42,15 @@ Things the console's own XDK Launcher doesn't have:
   (the kernel and dashboard only, with no boot animation), **Reboot** and **Shut Down**. Each
   acts as soon as it is picked.
 - **System Info.** **Settings and Tools > System Info** shows the CPU and board
-  temperatures, fan speed, console revision, kernel version, memory, hard disk
+  temperatures, fan speed, console revision, kernel version, memory, free debug memory, hard disk
   space and the game and debug IP addresses.
+- **DXT Plugins.** **Settings and Tools > DXT Plugins** lists the debug
+  monitor's plug-ins in `devkit\dxt` (on the Programs Folder's drive) and **A**
+  switches each on or off, by renaming it between `.dxt` and `.dxt.off`. Each
+  shows whether the monitor has it loaded: "On, not loaded" is one that failed,
+  or that was switched on and has not had its reboot. The
+  monitor loads them as it starts, so once something has changed **Y** offers a
+  reboot. The first 16 are listed.
 - **Screensaver.** After five minutes with no controller touched, the theme's
   screensaver takes over; any button brings XShell back and does nothing else.
   **System Settings > Screensaver** sets it to Off (the picture is only dimmed,
