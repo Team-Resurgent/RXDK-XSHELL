@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_star.png", "count": 48, "scale": [0.2, 0.5], "twinkle": 1.8, "area": [0, 0, 640, 200], "move": [-3, 0]},
+    {"image": "saver_sun.png", "move": [5, 0], "area": [0, 92, 640, 256]},
+    {"image": "saver_far.png", "tile": true, "move": [-9, 0], "area": [0, 172, 640, 128]},
+    {"image": "saver_near.png", "tile": true, "move": [-24, 0], "area": [0, 236, 640, 64]},
+    {"image": "saver_floor.png", "area": [-192, 300, 1024, 256]},
+    {"lines": 11, "speed": 1.6, "grow": 1.28, "thickness": 1.5, "area": [0, 303, 640, 177], "colors": ["#80148C", "#FF70E0"]}
+  ]
+}

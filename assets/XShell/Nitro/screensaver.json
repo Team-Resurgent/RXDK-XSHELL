@@ -1,0 +1,11 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_white.png", "count": 14, "move": [620, 0], "scale": [0.3, 0.8]},
+    {"image": "saver_gold.png", "count": 8, "move": [900, 0], "scale": [0.6, 1.2]},
+    {"image": "saver_red.png", "count": 5, "move": [1300, 0], "scale": [1.0, 1.6]},
+    {"image": "saver_flag.png", "tile": true, "move": [260, 0], "area": [0, 40, 640, 32]},
+    {"image": "saver_flag.png", "tile": true, "move": [260, 0], "area": [0, 408, 640, 32]},
+    {"image": "saver_dash.png", "tile": true, "move": [520, 0], "area": [0, 236, 640, 8]}
+  ]
+}

@@ -30,8 +30,9 @@ Things the console's own XDK Launcher doesn't have:
 - **Themes.** Everything XShell loads is in `C:\XShell\Default` instead of loose
   in the root of `C:`, and its pictures are PNG files. A folder beside `Default`
   is a theme, picked in **System Settings > Theme**; see [Themes](#themes).
-  A theme can have a moving background, described in a small text file (see
-  [Animation](#animation)), and its own music.
+  A theme can have a moving background and a screensaver, each described in a
+  small text file (see [Animation](#animation)), and its own music. XShell comes
+  up in `Team Resurgent` until you pick another.
   When updating, copy the `XShell` folder over too: this build does not read the
   old folders.
 - **Clock sync.** The clock is set from an internet time server when XShell
@@ -40,6 +41,13 @@ Things the console's own XDK Launcher doesn't have:
 - **Power.** **Settings and Tools > Power** has **Quick Reboot**
   (the kernel and dashboard only, with no boot animation), **Reboot** and **Shut Down**. Each
   acts as soon as it is picked.
+- **System Info.** **Settings and Tools > System Info** shows the CPU and board
+  temperatures, fan speed, console revision, kernel version, memory, hard disk
+  space and the game and debug IP addresses.
+- **Screensaver.** After five minutes with no controller touched, the theme's
+  screensaver takes over; any button brings XShell back and does nothing else.
+  **System Settings > Screensaver** sets it to Off (the picture is only dimmed,
+  as before), 2, 5 or 10 minutes. It waits while a pop-up is up.
 
 With no cable in at start-up, both start once it is plugged in. On a console
 running the debug monitor this needs an SDK newer than v1.3.26; until then,
@@ -114,7 +122,8 @@ not have, XShell takes from `Default`: images, sounds, fonts and
 the strings alike.
 
 Pick one in **System Settings > Theme**, which lists the folders. XShell restarts
-to load it, as it does for a change of language, and remembers it as
+to load it, as it does for a change of language. Until one is picked it is
+`Team Resurgent`. The choice is remembered as
 `Theme="..."` in `xlaunch.ini`. If that folder is gone, it shows `Default`.
 Beside the list is the highlighted theme's `preview.png` (256 by 192 works well);
 a theme without one shows nothing there.
@@ -226,6 +235,7 @@ Each layer moves copies of a picture, or draws lines. There may be up to 8.
 | `sway` | pixels each swings from side to side |
 | `twinkle` | seconds for each to dim and brighten |
 | `fade` | `true` to fade out on the way across |
+| `tile` | `true` to repeat the picture edge to edge across the area, scrolling by the first of `move` |
 | `scale` | `[smallest, largest]`, for copies of different sizes |
 | `lines` | instead of `image`: how many horizontal lines, up to 64 |
 | `speed` | how many places each line moves down in a second |
@@ -242,6 +252,14 @@ A background can also be animated by frames: up to three more beside it,
 `images\background1_2.png` to `background1_4.png` and the same for
 `background2`, each shown for `animation.frameTime` and taking 2 MB of the
 console's memory.
+
+### Screensaver
+
+A theme's `screensaver.json` has the same layers as `animation.json`, drawn over
+a black screen. A theme without one shows `Default`'s starfield. Each theme here
+has its own: a night drive for `Team Resurgent`, falling code for
+`Amber Terminal`, fish for `Deep Sea`, and so on. Keep something moving
+everywhere that is bright, to spare the television.
 
 ### Music
 

@@ -1,0 +1,8 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_hot.png", "count": 30, "move": [0, -26], "sway": 34, "fade": true, "scale": [0.6, 1.4]},
+    {"image": "saver_spark.png", "count": 60, "move": [0, -70], "sway": 14, "fade": true, "scale": [0.3, 0.9], "twinkle": 0.7},
+    {"image": "saver_coals.png", "tile": true, "move": [-3, 0], "area": [0, 420, 640, 64]}
+  ]
+}

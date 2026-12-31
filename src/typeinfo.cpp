@@ -1425,6 +1425,40 @@ extern "C" const Locator MusicValue_toggleTableDataType = {0, 36, 0, &CMusicValu
 
 extern "C" const Locator MusicValue_tableDataType = {0, 0, 0, &CMusicValue_type, &hierarchyMusic};
 
+// Not the console's: the System Info rows (system_info.cpp).
+extern "C" TypeDescriptor<17> CInfoValue_type = {nullptr, nullptr, ".?AVCInfoValue@@"};
+
+namespace {
+
+const BaseClass baseInfo = {&CInfoValue_type, 2, 0, -1, 0, 0};
+
+const BaseClass* const basesInfo[] = {&baseInfo, &base083148, &base083b80};
+
+const Hierarchy hierarchyInfo = {0, 1, 3, basesInfo};
+
+}  // namespace
+
+extern "C" const Locator InfoValue_toggleTableDataType = {0, 36, 0, &CInfoValue_type, &hierarchyInfo};
+
+extern "C" const Locator InfoValue_tableDataType = {0, 0, 0, &CInfoValue_type, &hierarchyInfo};
+
+// Not the console's: the "Screensaver" setting (screensaver.cpp).
+extern "C" TypeDescriptor<24> CScreensaverValue_type = {nullptr, nullptr, ".?AVCScreensaverValue@@"};
+
+namespace {
+
+const BaseClass baseScreensaver = {&CScreensaverValue_type, 2, 0, -1, 0, 0};
+
+const BaseClass* const basesScreensaver[] = {&baseScreensaver, &base083148, &base083b80};
+
+const Hierarchy hierarchyScreensaver = {0, 1, 3, basesScreensaver};
+
+}  // namespace
+
+extern "C" const Locator ScreensaverValue_toggleTableDataType = {0, 36, 0, &CScreensaverValue_type, &hierarchyScreensaver};
+
+extern "C" const Locator ScreensaverValue_tableDataType = {0, 0, 0, &CScreensaverValue_type, &hierarchyScreensaver};
+
 // Not the console's: the "Programs Folder" setting (programs_drive.cpp).
 extern "C" TypeDescriptor<21> CProgramsValue_type = {nullptr, nullptr, ".?AVCProgramsValue@@"};
 

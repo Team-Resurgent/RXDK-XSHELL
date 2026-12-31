@@ -5,6 +5,7 @@
 #include "vtables.h"
 #include "typeinfo.h"
 #include "theme_colours.h"
+#include "screensaver.h"
 
 
 CMenuSystem* CMenuSystem::Construct(LONG width, LONG height)
@@ -96,6 +97,18 @@ bool CMenuSystem::HandlePadsBody(const PadState* const* pads)
             held[11] = true;
         StickDirection(held, 12, pad->leftX, pad->leftY, m_stickThreshold);
         StickDirection(held, 20, pad->rightX, pad->rightY, m_stickThreshold);
+    }
+
+    bool any = false;
+    for (int i = 0; i < kInputs; i++)
+        any = any || held[i];
+    // The press that wakes the screen does nothing else.
+    if (ScreensaverInput(any)) {
+        for (int i = 0; i < kInputs; i++)
+            m_held[i] = held[i];
+        m_repeatInput = kNoInput;
+        m_idle = false;
+        return false;
     }
 
     const int now = static_cast<int>(GetTickCount());

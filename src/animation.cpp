@@ -7,6 +7,8 @@
 //   "twinkle"  seconds for each to dim and brighten
 //   "fade"     true to fade out on the way across the area
 //   "scale"    [smallest, largest]: copies differ in size
+//   "tile"     true to repeat the picture edge to edge across the area, moving
+//              by the first of "move"
 // A copy that leaves the area comes back on the other side. A layer may instead
 // be horizontal lines down its area:
 //   "lines"      how many, 1 to 64
@@ -49,17 +51,22 @@ struct Layer {
     float area[4];
     float scale[2];
     float sway, twinkle;
-    bool fade;
+    bool fade, tile;
     int lines;
     float speed, grow, thickness;
     DWORD colours[2];  // at the top and the bottom, without alpha
 };
 
-Layer s_layers[kMostLayers];
-int s_count;
+// The layers of one file.
+struct Scene {
+    Layer layers[kMostLayers];
+    int count;
+    DWORD started;
+};
+
+Scene s_menu, s_saver;
 Picture s_panels;
 bool s_read;
-DWORD s_started;
 
 bool LoadPicture(const char* name, Picture& picture)
 {
@@ -201,6 +208,8 @@ bool ReadLayer(Reader& read, Layer& layer)
             layer.twinkle = read.Number();
         else if (!strcmp(key, "fade"))
             layer.fade = read.Flag();
+        else if (!strcmp(key, "tile"))
+            layer.tile = read.Flag();
         else if (!strcmp(key, "lines"))
             layer.lines = static_cast<int>(read.Number());
         else if (!strcmp(key, "speed"))
@@ -227,7 +236,7 @@ bool ReadLayer(Reader& read, Layer& layer)
     return !read.bad && image[0] && LoadPicture(image, layer.picture);
 }
 
-bool ReadFile(Reader& read)
+bool ReadScene(Reader& read, Scene& scene)
 {
     char key[16];
     read.Expect('{');
@@ -238,9 +247,9 @@ bool ReadFile(Reader& read)
         return false;
     if (!read.Take(']')) {
         do {
-            if (s_count == kMostLayers || !ReadLayer(read, s_layers[s_count]))
+            if (scene.count == kMostLayers || !ReadLayer(read, scene.layers[scene.count]))
                 return false;
-            ++s_count;
+            ++scene.count;
         } while (read.Take(','));
         read.Expect(']');
     }
@@ -248,14 +257,14 @@ bool ReadFile(Reader& read)
     return !read.bad;
 }
 
-void Load()
+// Reads the theme's file of that name, or Default's.
+void LoadScene(Scene& scene, const char* name, const wchar_t* wrong)
 {
-    s_read = true;
-    s_started = GetTickCount();
-    LoadPicture("panels.png", s_panels);  // a theme need not have one
-
-    char path[MAX_PATH];
-    AssetPath("b:\\animation.json", path);
+    scene.started = GetTickCount();
+    char path[MAX_PATH], wanted[MAX_PATH];
+    _snprintf(wanted, MAX_PATH - 1, "b:\\%s", name);
+    wanted[MAX_PATH - 1] = 0;
+    AssetPath(wanted, path);
     const HANDLE file = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                                     0, nullptr);
     if (file == INVALID_HANDLE_VALUE)
@@ -268,8 +277,15 @@ void Load()
     Reader reader = { text, false };
     if (!strncmp(reader.at, "\xef\xbb\xbf", 3))
         reader.at += 3;
-    if (!ReadFile(reader))
-        ThemeReport(L"Theme's animation.json: a layer is wrong");
+    if (!ReadScene(reader, scene))
+        ThemeReport(wrong);
+}
+
+void Load()
+{
+    s_read = true;
+    LoadPicture("panels.png", s_panels);  // a theme need not have one
+    LoadScene(s_menu, "animation.json", L"Theme's animation.json: a layer is wrong");
 }
 
 // The same scatter every run: 0 up to 1, for this layer, copy and purpose.
@@ -316,6 +332,14 @@ void DrawLayer(int index, const Layer& layer, double seconds, float across, floa
 {
     const float left = layer.area[0], top = layer.area[1];
     const float wide = layer.area[2], high = layer.area[3];
+    if (layer.tile) {
+        const float width = layer.picture.width * layer.scale[0];
+        const float height = layer.picture.height * layer.scale[0];
+        for (float x = left + Round(0, layer.move[0] * seconds, width) - width; x < left + wide;
+             x += width)
+            Quad(layer.picture, x, top, width, height, 1, across, down);
+        return;
+    }
     for (int i = 0; i < layer.count; ++i) {
         const float size = layer.scale[0] +
                            (layer.scale[1] - layer.scale[0]) * Chance(index, i, 0);
@@ -410,15 +434,8 @@ void DrawLines(const Layer& layer, double seconds, float across, float down)
     D3DDevice::SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
 }
 
-}  // namespace
-
-void DrawAnimation(void*)
+void Render(const Scene& scene, const Picture* panels)
 {
-    if (!s_read)
-        Load();
-    if (!s_count && !s_panels.texture)
-        return;
-
     const D3DTEXTURESTAGESTATETYPE kStates[] = {
         D3DTSS_COLOROP, D3DTSS_COLORARG1, D3DTSS_COLORARG2,
         D3DTSS_ALPHAOP, D3DTSS_ALPHAARG1, D3DTSS_ALPHAARG2,
@@ -448,15 +465,15 @@ void DrawAnimation(void*)
 
     // Positions are on a 640 by 480 screen.
     const float across = DisplayWidth() / 640.0f, down = DisplayHeight() / 480.0f;
-    const double seconds = (GetTickCount() - s_started) / 1000.0;
-    for (int i = 0; i < s_count; ++i) {
-        if (s_layers[i].lines)
-            DrawLines(s_layers[i], seconds, across, down);
+    const double seconds = (GetTickCount() - scene.started) / 1000.0;
+    for (int i = 0; i < scene.count; ++i) {
+        if (scene.layers[i].lines)
+            DrawLines(scene.layers[i], seconds, across, down);
         else
-            DrawLayer(i, s_layers[i], seconds, across, down);
+            DrawLayer(i, scene.layers[i], seconds, across, down);
     }
-    if (s_panels.texture)
-        Quad(s_panels, 0, 0, s_panels.width, s_panels.height, 1, across, down);
+    if (panels && panels->texture)
+        Quad(*panels, 0, 0, panels->width, panels->height, 1, across, down);
 
     for (int i = 0; i < kStateCount; ++i)
         D3DDevice::SetTextureStageState(0, kStates[i], states[i]);
@@ -466,4 +483,37 @@ void DrawAnimation(void*)
     D3DDevice::SetVertexShader(shader);
     D3DDevice::SetRenderState(D3DRS_ALPHABLENDENABLE, blend);
     D3DDevice::SetRenderState(D3DRS_LIGHTING, lighting);
+}
+
+}  // namespace
+
+// tools/test_screens.py clears the first to have another theme's read.
+extern "C" bool g_screensaverRead;
+extern "C" int g_screensaverLayers;
+bool g_screensaverRead;
+int g_screensaverLayers;
+
+void DrawAnimation(void*)
+{
+    if (!s_read)
+        Load();
+    if (s_menu.count || s_panels.texture)
+        Render(s_menu, &s_panels);
+}
+
+void DrawScreensaverAnimation()
+{
+    if (!g_screensaverRead) {
+        g_screensaverRead = true;
+        s_saver.count = 0;
+        for (Layer& layer : s_saver.layers) {
+            if (layer.picture.texture)
+                layer.picture.texture->Release();
+        }
+        memset(s_saver.layers, 0, sizeof(s_saver.layers));
+        LoadScene(s_saver, "screensaver.json", L"Theme's screensaver.json: a layer is wrong");
+        g_screensaverLayers = s_saver.count;
+    }
+    D3DDevice_Clear(0, nullptr, D3DCLEAR_TARGET, 0, 1.0f, 0);
+    Render(s_saver, nullptr);
 }

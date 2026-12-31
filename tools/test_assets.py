@@ -166,18 +166,19 @@ def named_paths(strings):
     return named + list(source_paths())
 
 
-def animation(theme):
-    """Its animation.json (animation.cpp), and the pictures it moves."""
-    file = theme / "animation.json"
+def animation(theme, described="animation.json"):
+    """Its animation.json or screensaver.json (animation.cpp), and the pictures
+    it moves."""
+    file = theme / described
     if not file.is_file():
         return set()
-    name, used, wrong = theme.name, {"animation.json"}, []
+    name, used, wrong = theme.name, {described}, []
     try:
         layers = json.loads(file.read_text("utf-8-sig"))["layers"]
     except (ValueError, KeyError) as error:
-        check(f"{name}: animation.json is JSON with layers", False, str(error))
+        check(f"{name}: {described} is JSON with layers", False, str(error))
         return used
-    keys = {"image", "count", "move", "area", "scale", "sway", "twinkle", "fade",
+    keys = {"image", "count", "move", "area", "scale", "sway", "twinkle", "fade", "tile",
             "lines", "speed", "grow", "thickness", "colors"}
     for n, layer in enumerate(layers, 1):
         wrong += [f"layer {n}: {key}" for key in set(layer) - keys]
@@ -195,7 +196,7 @@ def animation(theme):
         width, height = struct.unpack(">II", image.read_bytes()[16:24])
         if width & (width - 1) or height & (height - 1):
             wrong.append(f"layer {n}: {image.name} is {width} by {height}, not powers of two")
-    check(f"{name}: animation.json is read by XShell",
+    check(f"{name}: {described} is read by XShell",
           len(layers) <= 8 and file.stat().st_size <= 0x4000 and not wrong, ", ".join(wrong))
     return used
 
@@ -204,7 +205,7 @@ def check_theme(theme):
     """A folder beside Default: replaces some of its files."""
     name, default = theme.name, SKINS / "Default"
     pictures(theme)
-    moving = animation(theme) | {"images\\panels.png"}
+    moving = animation(theme) | animation(theme, "screensaver.json") | {"images\\panels.png"}
     listed = colours(theme)
     if listed is not None:
         missing = sorted((set(colour_table()) | set(number_table())) - set(listed))
@@ -312,6 +313,9 @@ def check_paths(name, named):
 def main():
     check("there is a Default theme", (SKINS / "Default").is_dir())
     check_default(SKINS / "Default")
+    check("there is a screensaver for a theme without one",
+          (SKINS / "Default" / "screensaver.json").is_file())
+    animation(SKINS / "Default", "screensaver.json")
     check_previews()
     check_music()
     check_decoder_memory()

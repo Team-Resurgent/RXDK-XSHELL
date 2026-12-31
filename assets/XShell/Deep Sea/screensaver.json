@@ -1,0 +1,9 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_fish2.png", "count": 4, "move": [22, 0], "area": [0, 60, 640, 260], "scale": [0.35, 0.55]},
+    {"image": "saver_fish.png", "count": 3, "move": [48, 0], "area": [0, 110, 640, 240], "scale": [0.6, 0.9]},
+    {"image": "saver_weed.png", "tile": true, "area": [0, 352, 640, 128]},
+    {"image": "saver_bubble.png", "count": 28, "move": [0, -42], "sway": 9, "scale": [0.25, 0.9]}
+  ]
+}

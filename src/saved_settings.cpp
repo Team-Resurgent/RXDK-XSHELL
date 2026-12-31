@@ -13,6 +13,7 @@
 #include "launch.h"
 #include "menu.h"
 #include "saved_settings.h"
+#include "screensaver.h"
 #include "settings.h"
 #include "theme.h"
 #include "music.h"
@@ -87,6 +88,7 @@ void CSavedSettings::Clear()
     FtpAccountReset();
     ThemeReset();
     MusicReset();
+    ScreensaverReset();
     ProgramsDriveReset();
 }
 
@@ -122,7 +124,8 @@ void CSavedSettings::Read(wchar_t* line)
     else if (!_wcsicmp(name, L"LastGamertagCreated"))
         Copy(lastGamertag, value, 0x10);
     else if (FtpAccountRead(name, value) || ThemeRead(name, value) ||
-             MusicRead(name, value) || ProgramsDriveRead(name, value))
+             MusicRead(name, value) || ProgramsDriveRead(name, value) ||
+             ScreensaverRead(name, value))
         return;
     else if (!value)
         return;  // the console's version reads through the null pointer
@@ -206,8 +209,9 @@ void CSavedSettings::Save()
         WriteSwitch(file, L"NoIconView", noIconView);
         WriteText(file, L"FtpUser", FtpAccount(kFtpUser));
         WriteText(file, L"FtpPassword", FtpAccount(kFtpPassword));
-        WriteText(file, L"Theme", ThemeName());
+        WriteText(file, L"Theme", ThemeSaved());
         WriteNumber(file, L"ThemeMusic", MusicLevel());
+        WriteNumber(file, L"Screensaver", ScreensaverMinutes());
         WriteText(file, L"ProgramsDrive", ProgramsDriveSaved());
     }
     CloseHandle(file);

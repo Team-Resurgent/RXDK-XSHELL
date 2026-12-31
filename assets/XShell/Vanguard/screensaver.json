@@ -1,0 +1,9 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_grid.png", "tile": true, "move": [-10, 0], "area": [0, 0, 640, 512]},
+    {"image": "saver_scan.png", "move": [150, 0], "area": [0, 0, 640, 512]},
+    {"image": "saver_blip.png", "count": 18, "twinkle": 2.5, "scale": [0.5, 1.0]},
+    {"image": "saver_reticle.png", "count": 3, "move": [17, 0], "area": [0, 40, 640, 400], "scale": [0.5, 1.0], "sway": 40}
+  ]
+}

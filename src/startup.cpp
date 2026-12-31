@@ -7,6 +7,8 @@
 #include <xtl.h>
 #include <xonline.h>
 
+#include "screensaver.h"
+#include "system_info.h"
 #include "strings.h"
 #include "config.h"
 #include "dialogs.h"
@@ -67,6 +69,8 @@ extern "C" void RegisterStrings();
 extern "C" void RegisterSettings();
 extern "C" void RegisterSyncClockSetting();
 extern "C" void RegisterPowerSettings();
+extern "C" void RegisterSystemInfo();
+extern "C" void RegisterScreensaverSetting();
 extern "C" void RegisterFtpSettings();
 extern "C" void RegisterThemeSetting();
 extern "C" void RegisterMusicSetting();
@@ -573,6 +577,8 @@ extern "C" void RegisterAll()
     RegisterMusicSetting();
     RegisterProgramsSetting();
     RegisterPowerSettings();
+    RegisterSystemInfo();
+    RegisterScreensaverSetting();
     HRESULT(*const first[])() = { RegisterTextures, RegisterSubMenuEntry, RegisterQosTestControl,
                                   RegisterValueEntry, RegisterToggleEntry };
     for (auto step : first) {
@@ -760,7 +766,8 @@ extern "C" void DimWhenIdle()
             SetBrightness(0.9f);
         }
     }
-    if (GetTickCount() - g_usedAt > kDimAfter && !g_dimmed) {
+    // With the screensaver on there is nothing to dim for.
+    if (!ScreensaverEnabled() && GetTickCount() - g_usedAt > kDimAfter && !g_dimmed) {
         g_dimmed = TRUE;
         SetBrightness(0.15f);
     }
@@ -791,6 +798,8 @@ int main()
             UpdateMemoryUnits();
             CheckButtonCombinations();
             DimWhenIdle();
+            ScreensaverUpdate(now, g_menuSystem->m_popup != nullptr);
+            SystemInfoUpdate(now);
             PollTitleScanner();
             UpdateAddressText();
             g_menuSystem->HandleInput(reinterpret_cast<void*>(GetTickCount()), 0);
@@ -824,12 +833,14 @@ int main()
                 g_helpText->SetText(g_menuSystem->m_help, g_menuSystem->m_helpFlag);
             }
             g_helpText->Draw(surface);
+            if (ScreensaverShowing())
+                ScreensaverDraw();
         }
         g_frame.End();
         SetAddressing(D3DTADDRESS_WRAP);
-        if (SavedBlock()->hdtvSafeArea)
+        if (SavedBlock()->hdtvSafeArea && !ScreensaverShowing())
             DrawSafeArea(g_device, 90.0f, ThemeSafeAreaColour(colour::kSafeAreaHdtv));
-        if (SavedBlock()->safeArea)
+        if (SavedBlock()->safeArea && !ScreensaverShowing())
             DrawSafeArea(g_device, 85.0f, ThemeSafeAreaColour(colour::kSafeArea));
         D3DDevice_Swap(0);
     }

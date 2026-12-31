@@ -1,0 +1,8 @@
+{
+  "layers": [
+    {"image": "saver_orb.png", "move": [9, 4], "sway": 30},
+    {"image": "saver_star.png", "count": 64, "scale": [0.2, 0.35], "twinkle": 2.0, "area": [0, 0, 640, 480], "move": [-8, 0]},
+    {"image": "saver_star.png", "count": 40, "scale": [0.35, 0.55], "twinkle": 2.0, "area": [0, 0, 640, 480], "move": [-28, 0]},
+    {"image": "saver_star.png", "count": 16, "scale": [0.6, 0.9], "twinkle": 0, "area": [0, 0, 640, 480], "move": [-90, 0]}
+  ]
+}

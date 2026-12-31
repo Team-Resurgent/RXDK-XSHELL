@@ -5,3 +5,6 @@
 
 // After the background and before anything on it. Reads the theme on first use.
 void DrawAnimation(void* surface);
+// The whole screen as screensaver.json has it: black, then its layers, which
+// are those of animation.json.
+void DrawScreensaverAnimation();

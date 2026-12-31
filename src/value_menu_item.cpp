@@ -49,6 +49,9 @@ static void ShowValue(CValueItem* setting, wchar_t* text, DWORD& state, CTextCon
     shown->SetColour(colour[order[state & kSettingColour]]);
 }
 
+// system_info.cpp: a line that only shows a reading.
+extern "C" bool IsInfoSetting(const void* setting);
+
 class CValueMenuItem : public CMenuItem {
 public:
     CValueMenuItem* Construct();
@@ -335,7 +338,7 @@ void CToggleValueMenuItem::SetScreenBody(CMenuScreen*) {}
 
 bool CToggleValueMenuItem::HandleButtonBody(int button)
 {
-    if (button != 0 && button != 10)
+    if ((button != 0 && button != 10) || IsInfoSetting(m_setting))
         return false;
     if (m_state & kSettingLocked) {
         PlayErrorSound(g_sounds);
@@ -355,7 +358,7 @@ extern "C" bool IsPowerSetting(const void* setting);
 
 int CToggleValueMenuItem::GetButtonHintBody(int kind)
 {
-    if ((kind != 0 && kind != 10) || (m_state & kSettingLocked))
+    if ((kind != 0 && kind != 10) || (m_state & kSettingLocked) || IsInfoSetting(m_setting))
         return 0;
     return IsPowerSetting(m_setting) ? 0x44 : 0x45;  // "Select", else "Toggle"
 }

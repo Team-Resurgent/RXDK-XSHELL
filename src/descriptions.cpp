@@ -6354,6 +6354,12 @@ ValueItemData musicItem = {0xf4, 0, {colour::kText, colour::kWarningText, colour
 ControlDescription musicEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
     &syncClockList, Size(sizeof(syncClockList)), &musicItem, sizeof(musicItem)};
 
+// "Screensaver", after the music: XShell's own addition (screensaver.cpp).
+ValueItemData screensaverItem = {0xf9, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0xf9)};
+
+ControlDescription screensaverEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &syncClockList, Size(sizeof(syncClockList)), &screensaverItem, sizeof(screensaverItem)};
+
 // "Programs Folder": XShell's own addition (programs_drive.cpp).
 ValueItemData programsItem = {0xf5, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0xf5)};
 
@@ -6366,9 +6372,9 @@ ValueItemData themeItem = {0xf3, 0, {colour::kText, colour::kWarningText, colour
 ControlDescription themeEntry = {{0, 2, 0x67, 0, 0, 450, 27, 0},
     &controlList1b6b48, Size(sizeof(controlList1b6b48)), &themeItem, sizeof(themeItem)};
 
-const void* items1b8284_10[] = {&d1b6a10, &d1b6a50, &d1b6a90, &d1b6ad0, &d1b6b10, &syncClockEntry, &d1b6b50, &themeEntry, &musicEntry, &programsEntry, &d1b6b90, &d1b6bd0, &d1b6c10, &d1b6c84};
+const void* items1b8284_10[] = {&d1b6a10, &d1b6a50, &d1b6a90, &d1b6ad0, &d1b6b10, &syncClockEntry, &d1b6b50, &themeEntry, &musicEntry, &screensaverEntry, &programsEntry, &d1b6b90, &d1b6bd0, &d1b6c10, &d1b6c84};
 
-ListData listData1b82ac = {{14, items1b8284_10}, &d1a84c4};
+ListData listData1b82ac = {{15, items1b8284_10}, &d1a84c4};
 
 ControlDescription d1b82b8 = {{2, 0, 0, 75, 139, 429, 225, 0},
     &listData1b82ac, Size(sizeof(listData1b82ac)), nullptr, 0};
@@ -6923,9 +6929,82 @@ SubMenuData powerSubMenu = {0, &powerList, 0x77, 0x36b7};
 ControlDescription powerEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
     &powerCaptionList, Size(sizeof(powerCaptionList)), &powerSubMenu, sizeof(powerSubMenu)};
 
-const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4, &powerEntry};
+// "System Info": XShell's own addition (system_info.cpp). A name and a reading
+// on each line.
+ControlDescription infoName = {{1, 0x64, 0, 3, 2, 140, 25, 0},
+    &ftpNameText, Size(sizeof(ftpNameText)), nullptr, 0};
 
-ListData listData1b8200 = {{8, items1b81e4_7}, &d1a84c4};
+ControlDescription infoValue = {{1, 0x65, 0, 143, 2, 284, 25, 0},
+    &ftpValueText, Size(sizeof(ftpValueText)), nullptr, 0};
+
+const void* infoParts[] = {&infoName, &infoValue};
+
+ControlList infoPartList = {2, infoParts};
+
+ValueItemData temperatureItem = {0x100, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x100)};
+
+ControlDescription temperatureEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &temperatureItem, sizeof(temperatureItem)};
+
+ValueItemData fanItem = {0x101, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x101)};
+
+ControlDescription fanEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &fanItem, sizeof(fanItem)};
+
+ValueItemData revisionItem = {0x102, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x102)};
+
+ControlDescription revisionEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &revisionItem, sizeof(revisionItem)};
+
+ValueItemData kernelItem = {0x103, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x103)};
+
+ControlDescription kernelEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &kernelItem, sizeof(kernelItem)};
+
+ValueItemData memoryItem = {0x104, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x104)};
+
+ControlDescription memoryEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &memoryItem, sizeof(memoryItem)};
+
+ValueItemData hardDiskItem = {0x105, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x105)};
+
+ControlDescription hardDiskEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &hardDiskItem, sizeof(hardDiskItem)};
+
+ValueItemData gameAddressItem = {0x106, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x106)};
+
+ControlDescription gameAddressEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &gameAddressItem, sizeof(gameAddressItem)};
+
+ValueItemData debugAddressItem = {0x107, 0, {colour::kText, colour::kWarningText, colour::kLockedText, colour::kLockedText}, 1, Number(0x107)};
+
+ControlDescription debugAddressEntry = {{0, 2, 0x68, 0, 0, 450, 27, 0},
+    &infoPartList, Size(sizeof(infoPartList)), &debugAddressItem, sizeof(debugAddressItem)};
+
+const void* infoItems[] = {&temperatureEntry, &fanEntry, &revisionEntry, &kernelEntry, &memoryEntry, &hardDiskEntry, &gameAddressEntry, &debugAddressEntry};
+
+ListData infoListData = {{8, infoItems}, &d1a84c4};
+
+ControlDescription infoList = {{2, 0, 0, 75, 139, 429, 225, 0},
+    &infoListData, Size(sizeof(infoListData)), nullptr, 0};
+
+TextData infoText = {0x78, &font1a7928};
+
+ControlDescription infoCaption = {{1, 1, 0, 3, 2, 426, 25, 0},
+    &infoText, Size(sizeof(infoText)), nullptr, 0};
+
+const void* infoCaptions[] = {&infoCaption};
+
+ControlList infoCaptionList = {1, infoCaptions};
+
+SubMenuData infoSubMenu = {0, &infoList, 0x78, 0x36b8};
+
+ControlDescription infoEntry = {{0, 2, 0x66, 0, 0, 429, 27, 0},
+    &infoCaptionList, Size(sizeof(infoCaptionList)), &infoSubMenu, sizeof(infoSubMenu)};
+
+const void* items1b81e4_7[] = {&d1b63bc, &d1b6430, &d1b64a4, &d1b6518, &d1b659c, &d1b6620, &d1b66a4, &infoEntry, &powerEntry};
+
+ListData listData1b8200 = {{9, items1b81e4_7}, &d1a84c4};
 
 ControlDescription d1b820c = {{2, 0, 0, 75, 139, 429, 225, 0},
     &listData1b8200, Size(sizeof(listData1b8200)), nullptr, 0};

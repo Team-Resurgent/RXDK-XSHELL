@@ -1,0 +1,9 @@
+{
+  "layers": [
+    {"image": "saver_sky.png", "area": [0, 0, 1024, 512]},
+    {"image": "saver_sun.png", "move": [4, 0], "area": [0, 30, 640, 128]},
+    {"image": "saver_cloud.png", "count": 6, "move": [14, 0], "area": [0, 30, 640, 190], "scale": [0.6, 1.3]},
+    {"image": "saver_far.png", "tile": true, "move": [-12, 0], "area": [0, 312, 640, 128]},
+    {"image": "saver_near.png", "tile": true, "move": [-40, 0], "area": [0, 352, 640, 128]}
+  ]
+}

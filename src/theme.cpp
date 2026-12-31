@@ -28,7 +28,10 @@ const size_t kNameSize = 43;  // the longest name FATX has, with the end
 const DWORD kMostThemes = kMostChoices;
 const wchar_t kDefault[] = L"Default";
 
-wchar_t s_theme[kNameSize];  // empty for Default
+// Used until another is chosen.
+const wchar_t kStock[] = L"Team Resurgent";
+
+wchar_t s_theme[kNameSize] = L"Team Resurgent";  // empty for Default
 
 // The folders in XShell, Default first. A theme's number in the list is one
 // more than its place here.
@@ -78,7 +81,7 @@ public:
     }
     bool SetTextBody(const wchar_t*) { return false; }
     DWORD StateBody() { return 0; }
-    bool ResetBody() { return Choose(L""); }
+    bool ResetBody() { return Choose(kStock); }
     CPopupHandler* HandlerBody()
     {
         if (!s_popup.control) {
@@ -156,6 +159,8 @@ void AssetPath(const wchar_t* path, wchar_t (&found)[MAX_PATH])
 
 const wchar_t* ThemeName() { return s_theme; }
 
+const wchar_t* ThemeSaved() { return s_theme[0] ? s_theme : kDefault; }
+
 const wchar_t* ThemeHighlighted(LONG& x, LONG& y)
 {
     // A setting's list is a screen of its own.
@@ -170,13 +175,14 @@ const wchar_t* ThemeHighlighted(LONG& x, LONG& y)
     return s_names[row->m_id - 1];
 }
 
-void ThemeReset() { s_theme[0] = 0; }
+void ThemeReset() { wcscpy(s_theme, kStock); }
 
 bool ThemeRead(const wchar_t* name, const wchar_t* value)
 {
     if (_wcsicmp(name, L"Theme"))
         return false;
-    if (value) {
+    // An empty name is a file from before there was a stock theme.
+    if (value && *value) {
         wcsncpy(s_theme, value, kNameSize - 1);
         s_theme[kNameSize - 1] = 0;
         if (!_wcsicmp(s_theme, kDefault))

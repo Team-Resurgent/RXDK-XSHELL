@@ -9,8 +9,10 @@
 void AssetPath(const char* path, char (&found)[MAX_PATH]);
 void AssetPath(const wchar_t* path, wchar_t (&found)[MAX_PATH]);
 
-// The chosen theme's folder name, kept in xlaunch.ini; empty for Default.
+// The chosen theme's folder name; empty for Default.
 const wchar_t* ThemeName();
+// The same as xlaunch.ini keeps it, which names Default too.
+const wchar_t* ThemeSaved();
 // The theme under the cursor in the theme list, and where that pop-up is; null
 // when the list is not up.
 const wchar_t* ThemeHighlighted(LONG& x, LONG& y);
