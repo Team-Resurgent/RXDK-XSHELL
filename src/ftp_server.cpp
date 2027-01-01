@@ -45,6 +45,9 @@ SOCKET Listen(WORD port)
     address.sin_family = AF_INET;
     address.sin_addr.s_addr = INADDR_ANY;
     address.sin_port = htons(port);
+    // A port whose last connection is still closing down can be listened on again.
+    const BOOL reuse = TRUE;
+    setsockopt(s, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&reuse), sizeof(reuse));
     if (!Prepare(s) || bind(s, reinterpret_cast<sockaddr*>(&address), sizeof(address)) != 0 ||
         listen(s, 4) != 0)
         Close(s);

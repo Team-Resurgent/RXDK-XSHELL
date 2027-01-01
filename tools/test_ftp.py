@@ -92,6 +92,33 @@ def listing(ftp, path):
     return {line.split(None, 8)[8]: line for line in lines}
 
 
+def many_files(ftp, count=60):
+    """Lots of small files, as a theme is: every copy and listing takes a new data
+    connection, and none may be turned away or kept waiting."""
+    busy, slowest, started = [], 0.0, time.time()
+    for number in range(count):
+        for action in (lambda: ftp.storbinary(f"STOR {number}.tmp", io.BytesIO(b"x" * 500)),
+                       lambda: ftp.retrlines("LIST", lambda line: None)):
+            began = time.time()
+            while True:
+                try:
+                    action()
+                    break
+                except ftplib.error_temp as error:
+                    busy.append(str(error))
+                    if len(busy) > 20:
+                        check(f"{count} small files in a row", False, f"{number} done, {error}")
+                        return
+                    time.sleep(3)
+            slowest = max(slowest, time.time() - began)
+    print(f"      {count} small files in {time.time() - started:.1f} s, "
+          f"the slowest step {slowest:.1f} s")
+    check(f"{count} small files in a row, none turned away", not busy, f"{len(busy)}: {busy[:1]}")
+    check("no copy or listing is kept waiting", slowest < 2, f"{slowest:.1f} s")
+    for number in range(count):
+        ftp.delete(f"{number}.tmp")
+
+
 def run(host, port, emulator):
     ftp = None
     for _ in range(90):
@@ -136,6 +163,8 @@ def run(host, port, emulator):
     ftp.mkd("ftptest")
     ftp.cwd("ftptest")
     check("MKD, CWD and PWD", ftp.pwd() == "/E/ftptest", ftp.pwd())
+
+    many_files(ftp)
 
     data = os.urandom(3 * 1024 * 1024 + 123)
     started = time.time()
